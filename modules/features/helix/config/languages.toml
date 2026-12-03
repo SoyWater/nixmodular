@@ -1,0 +1,5 @@
+[[language]]
+name = "markdown"
+
+[language.soft-wrap]
+enable = true

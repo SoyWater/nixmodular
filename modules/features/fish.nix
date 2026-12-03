@@ -57,7 +57,17 @@
       };
       programs.direnv.enable = true;
       programs.fzf.keybindings = true;
-      programs.yazi.enable = true;
+      programs.yazi = {
+        enable = true;
+        settings.keymap.mgr.prepend_keymap = [
+          {
+            on = [ "c" "x" ];
+            run = [
+              "shell -- for path in %s; do echo \"file://$path\"; done | wl-copy -t text/uri-list"
+            ];
+          }
+        ];
+      };
       programs.zoxide.enable = true;
       programs.lazygit.enable = true;
   };

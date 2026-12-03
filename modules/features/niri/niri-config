@@ -72,15 +72,24 @@
     };
     screenshot-path = "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png";
 
+    blur.off = _: { };
+
     layer-rules = [
       {
         background-effect = {
+          blur = false;
           xray = false;
         };
       }
     ];
 
     window-rules = [
+      {
+        background-effect = {
+          blur = false;
+          xray = false;
+        };
+      }
       {
         geometry-corner-radius = 5;
         clip-to-geometry = true;
@@ -114,7 +123,7 @@
     {
       include = [
         { optional = true; }
-        ./../noctalia/config/noctalia.kdl
+        "~/.config/niri/config.kdl"
       ];
     }
   ];

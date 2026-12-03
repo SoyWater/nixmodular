@@ -9,6 +9,7 @@
     "Alt+Space" = _: { props.hotkey-overlay-title = "Open launcher"; content.spawn-sh = "$LAUNCH_LAUNCHER"; };
     "Mod+V" = _: { props.hotkey-overlay-title = "Open clipboard"; content.spawn-sh = "$LAUNCH_CLIPBOARD"; };
     "Mod+Shift+V" = _: { props.hotkey-overlay-title = "Toggle Dictation"; content.spawn-sh = "$LAUNCH_DICTATION"; };
+    "Mod+Ctrl+Alt+U" = _: { props.hotkey-overlay-title = "Update System"; content.spawn-sh = "$UPDATE_SYSTEM"; };
 
     XF86AudioRaiseVolume = _: { props.allow-when-locked = true; content.spawn-sh = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"; };
     XF86AudioLowerVolume = _: { props.allow-when-locked = true; content.spawn-sh = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; };
@@ -27,9 +28,9 @@
     "Mod+Ctrl+P".spawn-sh = "niri msg action set-dynamic-cast-window --id $(niri msg --json pick-window | ${lib.getExe pkgs.jq} .id)";
 
     "Mod+Left".focus-column-left = _: { };
+    "Mod+Right".focus-column-right = _: { };
     "Mod+Down".focus-window-down = _: { };
     "Mod+Up".focus-window-up = _: { };
-    "Mod+Right".focus-column-right = _: { };
     "Mod+H".focus-column-left = _: { };
     "Mod+L".focus-column-right = _: { };
     "Mod+Ctrl+Left".move-column-left = _: { };

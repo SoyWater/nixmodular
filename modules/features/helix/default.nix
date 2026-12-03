@@ -34,6 +34,7 @@
       steelixConfigHome = pkgs.runCommand "steelix-config-home" { } ''
         mkdir -p "$out/helix/themes"
         cp ${./config/config.toml} "$out/helix/config.toml"
+        cp ${./config/languages.toml} "$out/helix/languages.toml"
         cp ${./config/init.scm} "$out/helix/init.scm"
         ln -s /home/soywater/nixconfigs/.temp/noctalia/themes/helix/matugen.toml "$out/helix/themes/matugen.toml"
       '';

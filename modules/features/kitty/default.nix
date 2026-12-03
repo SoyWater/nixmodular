@@ -6,6 +6,7 @@
         systemPackages = [ packages.kitty ];
         sessionVariables.TERMINAL = "kitty";
         sessionVariables.LAUNCH_TERMINAL = "kitty --single-instance";
+        sessionVariables.UPDATE_SYSTEM = "kitty --single-instance nsf";
       };
     }
   );
