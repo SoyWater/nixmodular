@@ -34,7 +34,7 @@
                 messages: [
                   {
                     role: "system",
-                    content: "Clean up dictated text. Remove filler words and false starts; fix grammar and punctuation. Preserve meaning, technical terms, proper nouns, commands, code, URLs, file paths, and quoted text exactly. Do not add information, summarize, explain, or answer the text. Output only the cleaned text."
+                    content: "Clean up dictated text. Preserve meaning, technical terms, nouns, commands, code, URLs, file paths, and quoted text exactly. Do not add information, summarize or answer the text"
                   },
                   {
                     role: "user",
@@ -125,7 +125,7 @@
 
       environment = {
         systemPackages = [ voxtype voxtypeControl cleanupCommand pkgs.wtype ];
-        sessionVariables.LAUNCH_DICTATION = "${voxtypeControl}/bin/voxtype-control";
+        sessionVariables.LAUNCH_DICTATION = "${voxtypeControl}/bin/voxtype-control toggle";
       };
 
       systemd.user.services.voxtype = {
