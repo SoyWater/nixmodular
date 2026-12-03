@@ -28,19 +28,6 @@
       "w /sys/bus/platform/drivers/ideapad_acpi/VPC2004:00/conservation_mode - - - - 1"
     ];
 
-    fileSystems."/" ={
-      device = "/dev/disk/by-uuid/f129f428-794b-4ef2-a341-a0bde5095f76";
-      fsType = "ext4";
-    };
-
-    fileSystems."/boot" ={
-      device = "/dev/disk/by-uuid/7D8E-D3EC";
-      fsType = "vfat";
-      options = [ "fmask=0077" "dmask=0077" ];
-    };
-
-    swapDevices = [ ];
-
     hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
     hardware.enableRedistributableFirmware = true;
     hardware.enableAllFirmware = true;

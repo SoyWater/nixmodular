@@ -20,6 +20,9 @@
       soywater
       legion
       legionHardware
+      legionDisko
+      btrfs
+      memory
       audio
       bluetooth
       firmware

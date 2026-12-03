@@ -49,6 +49,26 @@
         "type": "github"
       }
     },
+    "disko": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796026689,
+        "narHash": "sha256-D95UsazXHYGv3cCKoiKAdkWttY+IewbtrCy1IB/b7rQ=",
+        "owner": "nix-community",
+        "repo": "disko",
+        "rev": "b4b178f363e2e301a6137d734414b1c0182690aa",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "disko",
+        "type": "github"
+      }
+    },
     "factorio-flake": {
       "inputs": {
         "nixpkgs": [
@@ -415,6 +435,7 @@
     "root": {
       "inputs": {
         "codebuddy": "codebuddy",
+        "disko": "disko",
         "factorio-flake": "factorio-flake",
         "flake-parts": "flake-parts",
         "helium-flake": "helium-flake",

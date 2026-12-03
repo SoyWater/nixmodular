@@ -24,6 +24,12 @@
           enableNvidia = true;
         };
 
+        # Rootless containers next to Docker. Keep dockerCompat off while Docker is installed.
+        podman = {
+          enable = true;
+          defaultNetwork.settings.dns_enabled = true;
+        };
+
         libvirtd = {
           enable = true;
           qemu.vhostUserPackages = with pkgs; [ virtiofsd ];
