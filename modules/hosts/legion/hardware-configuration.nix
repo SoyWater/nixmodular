@@ -15,7 +15,7 @@
       initrd.availableKernelModules = [ "xhci_pci" "thunderbolt" "nvme" "usbhid" "usb_storage" "sd_mod" ];
       initrd.kernelModules = [ "i915" ];
       kernelModules = [ "kvm-intel" "mt7925e" ];
-      extraModulePackages = [ config.boot.kernelPackages.lenovo-legion-module ];
+      extraModulePackages = [ ];
       kernelPackages = pkgs.linuxPackages_latest;
       kernelParams = [ "usbhid.quirks=048d:c195:0x0004" ];
       extraModprobeConfig = ''

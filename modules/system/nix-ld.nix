@@ -9,6 +9,8 @@
         zlib
         libusb1
         libglvnd
+        alsa-lib
+        pulseaudio
         libxkbcommon
         wayland
         libx11

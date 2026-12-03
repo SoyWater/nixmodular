@@ -4,6 +4,7 @@
     {
       environment.systemPackages = with pkgs; [
         dnsmasq
+        wl-clipboard
       ];
 
       networking.firewall.trustedInterfaces = [ "virbr0" ];
@@ -35,5 +36,8 @@
       };
 
       programs.virt-manager.enable = true;
+
+      virtualisation.waydroid.enable = true;
+      virtualisation.waydroid.package = pkgs.waydroid-nftables;
     };
 }
