@@ -10,15 +10,44 @@
 
 {
    "$schema": "https://vicinae.com/schemas/config.json",
+   "close_on_focus_loss": true,
+   "keybinding": "vim",
    "theme": {
       "dark": {
-         "name": "matugen"
+         "name": "noctalia"
       }
    },
+   "launcher_window": {
+      "opacity": 1,
+      "floating_status_bar": true,
+      "layer_shell": {
+         "enabled": false
+      },
+      "material": "none"
+   },
    "providers": {
+      "ai": {
+         "preferences": {
+            "providers": {
+               "claude-code": {
+                  "type": "claude-code",
+                  "fields": {}
+               }
+            },
+            "defaultModel": "claude-code:haiku",
+            "instructions": "",
+            "enableTools": true
+         }
+      },
       "applications": {
          "entrypoints": {
+            "cups": {
+               "enabled": false
+            },
             "fcitx5-configtool": {
+               "enabled": false
+            },
+            "kbd-layout-viewer5": {
                "enabled": false
             },
             "khal": {
@@ -28,6 +57,9 @@
                "enabled": false
             },
             "org.fcitx.fcitx5-migrator": {
+               "enabled": false
+            },
+            "vicinae": {
                "enabled": false
             }
          }
@@ -45,6 +77,15 @@
       "calculator": {
          "preferences": {
             "backend": "soulver-core"
+         }
+      },
+      "dictation": {
+         "preferences": {
+            "model": "none",
+            "language": "auto",
+            "sound": true,
+            "pauseMedia": true,
+            "dictationAction": "paste"
          }
       },
       "font": {

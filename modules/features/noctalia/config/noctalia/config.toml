@@ -35,6 +35,8 @@ thickness = 25
     opacity = 1.0
     padding = 11.0
 
+[calendar]
+
 [control_center]
 hidden_tabs = [ "power" ]
 
@@ -75,7 +77,7 @@ behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
 
     [idle.behavior.screen-off]
     action = "screen_off"
-    enabled = true
+    enabled = false
     timeout = 660.0
 
 [lockscreen]
@@ -93,11 +95,13 @@ widget_order = [ "lockscreen-login-box@winit", "lockscreen-login-box@HDMI-A-1", 
     visible = true
 
     [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
-    box_height = 70.0
-    box_width = 400.0
+    box_height = 196.0
+    box_width = 720.0
     cx = 960.0
     cy = 961.0
     output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
     rotation = 0.0
     type = "login_box"
 
@@ -105,18 +109,26 @@ widget_order = [ "lockscreen-login-box@winit", "lockscreen-login-box@HDMI-A-1", 
         background_color = "surface_variant"
         background_opacity = 0.88
         background_radius = 12.0
+        center_password_text = false
         input_opacity = 1.0
         input_radius = 6.0
+        layout = "regular"
         show_caps_lock = true
         show_keyboard_layout = true
         show_login_button = true
+        show_media = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
 
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
-    box_height = 70.0
-    box_width = 400.0
+    box_height = 196.0
+    box_width = 720.0
     cx = 854.0
     cy = 948.0
     output = "eDP-1"
+    placement_height = 1067.0
+    placement_width = 1707.0
     rotation = 0.0
     type = "login_box"
 
@@ -124,18 +136,26 @@ widget_order = [ "lockscreen-login-box@winit", "lockscreen-login-box@HDMI-A-1", 
         background_color = "surface_variant"
         background_opacity = 0.88
         background_radius = 12.0
+        center_password_text = false
         input_opacity = 1.0
         input_radius = 6.0
+        layout = "regular"
         show_caps_lock = true
         show_keyboard_layout = true
         show_login_button = true
+        show_media = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
 
     [lockscreen_widgets.widget."lockscreen-login-box@winit"]
-    box_height = 70.0
-    box_width = 400.0
+    box_height = 196.0
+    box_width = 720.0
     cx = 477.0
     cy = 917.0
     output = "winit"
+    placement_height = 0.0
+    placement_width = 0.0
     rotation = 0.0
     type = "login_box"
 
@@ -143,11 +163,17 @@ widget_order = [ "lockscreen-login-box@winit", "lockscreen-login-box@HDMI-A-1", 
         background_color = "surface_variant"
         background_opacity = 0.88
         background_radius = 12.0
+        center_password_text = false
         input_opacity = 1.0
         input_radius = 6.0
+        layout = "regular"
         show_caps_lock = true
         show_keyboard_layout = true
         show_login_button = true
+        show_media = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
 
 [notification]
 enable_daemon = true
@@ -165,7 +191,7 @@ clipboard_enabled = false
 external_ip_enabled = true
 font_family = "Maple Mono NF CN Light"
 niri_overview_type_to_launch_enabled = false
-offline_mode = true
+offline_mode = false
 polkit_agent = true
 settings_show_advanced = false
 time_format = "{:%H:%M · %a %d/%m}"
@@ -176,7 +202,6 @@ time_format = "{:%H:%M · %a %d/%m}"
     [shell.greeter_sync]
     auto_sync = true
     privilege_command = "pkexec"
-
 
     [shell.panel]
     control_center_placement = "floating"
@@ -193,9 +218,8 @@ mode = "dark"
 source = "wallpaper"
 wallpaper_scheme = "m3-fruit-salad"
 
-
     [theme.templates]
-    builtin_ids = [ "btop", "gtk3", "gtk4", "ghostty", "helix", "kitty", "qt", "starship" ]
+    builtin_ids = [ "btop", "gtk3", "gtk4", "ghostty", "helix", "kitty", "niri", "qt", "starship" ]
     community_ids = [ "obsidian", "zed", "vicinae", "pi-agent", "yazi" ]
     enable_builtin_templates = true
     enable_community_templates = true
@@ -205,19 +229,9 @@ wallpaper_scheme = "m3-fruit-salad"
         output_path = "/home/soywater/nixconfigs/.temp/noctalia/themes/helix/matugen.toml"
         post_hook = "mkdir -p \"$HOME/.config/helix/themes\" && ln -sfn \"$HOME/nixconfigs/.temp/noctalia/themes/helix/matugen.toml\" \"$HOME/.config/helix/themes/matugen.toml\""
 
-        [theme.templates.user.niri]
-        input_path = "../templates/niri.kdl"
-        output_path = "~/.local/state/noctalia/themes/niri/noctalia.kdl"
-        post_hook = "niri msg action load-config-file"
-
         [theme.templates.user.starship_palette]
         input_path = "../templates/starship-palette.toml"
         output_path = "/home/soywater/.cache/noctalia/starship-palette.toml"
-
-        [theme.templates.user.vicinae]
-        input_path = "../templates/vicinae.toml"
-        output_path = "/home/soywater/.local/share/vicinae/themes/matugen.toml"
-        post_hook = "vicinae theme set matugen"
 
 [wallpaper]
 directory = "/home/soywater/Pictures/Wallpapers"
@@ -225,6 +239,15 @@ enabled = true
 fill_mode = "crop"
 
     [wallpaper.default]
+    path = "/home/soywater/Pictures/Wallpapers/a_pixel_art_of_a_building.png"
+
+    [wallpaper.last]
+    path = "/home/soywater/Pictures/Wallpapers/a_pixel_art_of_a_building.png"
+
+    [wallpaper.monitors.HDMI-A-1]
+    path = "/home/soywater/Pictures/Wallpapers/a_pixel_art_of_a_building.png"
+
+    [wallpaper.monitors.eDP-1]
     path = "/home/soywater/Pictures/Wallpapers/a_purple_cube_with_a_black_circle_and_buttons.jpg"
 
 [weather]
