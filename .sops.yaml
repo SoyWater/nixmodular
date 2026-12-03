@@ -1,6 +1,6 @@
 keys:
   - &master_backup "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAvjnBXoUlfQnMh3YQCAymYeSkq/p8vUr1NrZTLVObo9"
-  - &legion_host "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOC+nCzSY90Yj0QXD8ZHbOysDoYBcyRw2ab4Z3PlpsNw"
+  - &legion_host "age14hc6ajsk5rvtm4kfv5fxs6sdwn2zwen87fzgmqjcyc6e65chhdgs2jq4wq"
 creation_rules:
   - path_regex: modules/secrets.yaml$
     key_groups:
