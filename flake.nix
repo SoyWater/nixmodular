@@ -1,17 +1,6 @@
 {
   description = "NixOs Full Config";
 
-  nixConfig = {
-    extra-substituters = [
-      "https://noctalia.cachix.org"
-      "https://cache.numtide.com"
-    ];
-    extra-trusted-public-keys = [
-      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-      "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
-    ];
-  };
-
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
@@ -29,12 +18,17 @@
       url = "github:Soywater-nix/factorio-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    llm-agents = {
-      url = "github:numtide/llm-agents.nix";
+    helium-flake = {
+      url = "github:amaanq/helium-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    llm-agents.url = "github:numtide/llm-agents.nix";
     codebuddy = {
       url = "github:Soywater-nix/codebuddy-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    t3code-flake = {
+      url = "github:omarcresp/t3code-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

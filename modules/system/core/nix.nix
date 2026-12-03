@@ -31,11 +31,15 @@
         warn-dirty = false;
         experimental-features = [ "nix-command" "flakes" ];
         extra-substituters = [
+          "https://noctalia.cachix.org"
           "https://aseipp-nix-cache.freetls.fastly.net?priority=30"
+          "https://cache.numtide.com?priority=30"
           "https://nix-community.cachix.org?priority=35"
         ];
         extra-trusted-public-keys = [
+          "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
           "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+          "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
         ];
       };
       gc = {
@@ -47,7 +51,6 @@
 
     nixpkgs = {
       config.allowUnfree = true;
-      overlays = [ inputs.llm-agents.overlays.shared-nixpkgs ];
     };
 
     _module.args.packages = config.packages;

@@ -12,10 +12,13 @@
       environment = {
         sessionVariables.LAUNCH_BROWSER = "zen-beta";
         systemPackages = [
-          pkgs.chromium
+          inputs.helium-flake.packages.${system}.helium-widevine
           pkgs.obsidian
-          inputs.codebuddy.packages.${system}.default
-          pkgs.llm-agents.codex
+          inputs.t3code-flake.packages.${system}.t3-code-nightly
+          inputs.llm-agents.packages.${system}.codex
+          inputs.llm-agents.packages.${system}.antigravity-cli
+          inputs.llm-agents.packages.${system}.claude-code
+          pkgs.vivaldi
           pkgs.gh
           pkgs.gh-dash
           pkgs.lutris
@@ -24,6 +27,8 @@
           pkgs.zed-editor
           inputs.factorio-flake.packages.${system}.default
           inputs.zen-browser.packages.${system}.default
+          pkgs.wl-clipboard
+          pkgs.aria2
         ];
       };
     };
