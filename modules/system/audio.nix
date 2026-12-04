@@ -20,6 +20,8 @@
       alsa.support32Bit = true;
       pulse.enable = true;
       wireplumber.enable = true;
+      # The X11 bell module segfaults when Xwayland exits (e.g. on logout).
+      extraConfig.pipewire."10-no-x11-bell"."context.properties"."module.x11.bell" = false;
     };
   };
 }

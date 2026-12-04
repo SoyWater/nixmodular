@@ -25,6 +25,10 @@
       # VM disk images fragment badly under copy-on-write.
       systemd.tmpfiles.rules = [ "h /var/lib/libvirt/images - - - - +C" ];
 
-      environment.systemPackages = [ pkgs.compsize ];
+      environment.systemPackages = with pkgs; [
+        compsize
+        btdu
+        btrfs-assistant
+      ];
     };
 }
