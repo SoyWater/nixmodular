@@ -17,7 +17,7 @@ in
         isNormalUser = true;
         hashedPassword = "$6$J88TmSWqq8YEMo.Y$e965ncDYBEWtQyzExyd0DQHOBaroGGr2CkOsb1MGrvuoQwhMIrfy4/LGpBFIGa6by08nSBhugWxt2LiHHR8ZV1";
         description = username;
-        extraGroups = [ "greeter" "networkmanager" "wheel" "docker" "libvirtd" "video" "render" ];
+        extraGroups = [ "greeter" "networkmanager" "wheel" "docker" "video" "render" ];
         useDefaultShell = true;
         openssh.authorizedKeys.keys = [
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO74viF4tK+qO+XiKKTp3IxqBjiZtc7udYJWsEY3qcNw soywater@legion"
