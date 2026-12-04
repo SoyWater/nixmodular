@@ -15,11 +15,18 @@
       services.flatpak.enable = true;
 
       # Make Flathub available system-wide for imperative Flatpak installs.
+      # wait-online is disabled, so the first add can run before DNS works: retry until it does.
       systemd.services.flatpak-flathub = {
         wantedBy = [ "multi-user.target" ];
         path = [ pkgs.flatpak ];
+        serviceConfig = {
+          Type = "oneshot";
+          Restart = "on-failure";
+          RestartSec = "30s";
+        };
         script = ''
-          flatpak remote-add --if-not-exists --system flathub \
+          flatpak remotes --system --columns=name | grep -qx flathub && exit 0
+          flatpak remote-add --system flathub \
             https://dl.flathub.org/repo/flathub.flatpakrepo
         '';
       };

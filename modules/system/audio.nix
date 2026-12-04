@@ -7,8 +7,6 @@
       playerctl
       pavucontrol
       alsa-utils
-      pulseaudio
-      pulseaudioFull
       pipewire
       pipewire.jack
     ];
