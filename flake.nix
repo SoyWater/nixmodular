@@ -23,10 +23,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     llm-agents.url = "github:numtide/llm-agents.nix";
-    codebuddy = {
-      url = "github:Soywater-nix/codebuddy-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     t3code-flake = {
       url = "github:omarcresp/t3code-flake";
       inputs.nixpkgs.follows = "nixpkgs";

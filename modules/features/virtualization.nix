@@ -1,10 +1,29 @@
 {
   flake.nixosModules.virtualization =
     { pkgs, ... }:
+    let
+      # Android Emulator for T3 Code's Device panel. AVDs live in ~/.android/avd.
+      androidSdk =
+        (pkgs.androidenv.composeAndroidPackages {
+          platformVersions = [ "35" ];
+          includeEmulator = true;
+          includeSystemImages = true;
+          systemImageTypes = [ "google_apis_playstore" ];
+          abiVersions = [ "x86_64" ];
+        }).androidsdk;
+      androidHome = "${androidSdk}/libexec/android-sdk";
+    in
     {
+      nixpkgs.config.android_sdk.accept_license = true;
+
       environment.systemPackages = with pkgs; [
         wl-clipboard
       ];
+
+      environment.sessionVariables = {
+        ANDROID_HOME = androidHome;
+        ANDROID_SDK_ROOT = androidHome;
+      };
 
       virtualisation = {
         docker = {

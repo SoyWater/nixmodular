@@ -4,6 +4,12 @@
       environment.systemPackages = with pkgs; [
         fzf
         zmx
+        ffmpegthumbnailer
+        poppler-utils
+        imagemagick
+        resvg
+        ouch
+        mpv
       ];
       users.defaultUserShell = pkgs.fish;
       programs.fish = {
@@ -59,6 +65,21 @@
       programs.fzf.keybindings = true;
       programs.yazi = {
         enable = true;
+        plugins = {
+          inherit (pkgs.yaziPlugins) mount smart-enter git ouch chmod diff;
+        };
+        initLua = pkgs.writeText "yazi-init.lua" ''
+          require("git"):setup()
+        '';
+        settings.yazi.plugin = {
+          prepend_fetchers = [
+            { group = "git"; url = "*"; run = "git"; }
+            { group = "git"; url = "*/"; run = "git"; }
+          ];
+          prepend_previewers = [
+            { mime = "application/{*zip,tar,bzip2,7z*,rar,xz,zstd,java-archive}"; run = "ouch"; }
+          ];
+        };
         settings.keymap.mgr.prepend_keymap = [
           {
             on = [ "c" "x" ];
@@ -66,6 +87,11 @@
               "shell -- for path in %s; do echo \"file://$path\"; done | wl-copy -t text/uri-list"
             ];
           }
+          { on = "M"; run = "plugin mount"; desc = "Mount and unmount drives"; }
+          { on = "l"; run = "plugin smart-enter"; desc = "Enter dir or open file"; }
+          { on = "C"; run = "plugin ouch"; desc = "Compress with ouch"; }
+          { on = [ "c" "m" ]; run = "plugin chmod"; desc = "Chmod selected files"; }
+          { on = "<C-d>"; run = "plugin diff"; desc = "Diff selected with hovered"; }
         ];
       };
       programs.zoxide.enable = true;

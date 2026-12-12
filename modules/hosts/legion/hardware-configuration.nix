@@ -24,10 +24,6 @@
       blacklistedKernelModules = [ "snd_soc_avs" ];
     };
 
-    systemd.tmpfiles.rules = [
-      "w /sys/bus/platform/drivers/ideapad_acpi/VPC2004:00/conservation_mode - - - - 1"
-    ];
-
     hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
     hardware.enableRedistributableFirmware = true;
     hardware.enableAllFirmware = true;

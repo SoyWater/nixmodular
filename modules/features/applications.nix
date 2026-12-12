@@ -7,11 +7,22 @@
     {
       xdg.mime.defaultApplications = {
         "application/pdf" = "zen-beta.desktop";
+        "inode/directory" = "org.gnome.Nautilus.desktop";
+        "video/*" = "mpv.desktop";
+        "audio/*" = "mpv.desktop";
+        "image/*" = "org.gnome.Loupe.desktop";
       };
+
+      services.gvfs.enable = true;
+      services.gnome.sushi.enable = true;
 
       environment = {
         sessionVariables.LAUNCH_BROWSER = "zen-beta";
         systemPackages = [
+          pkgs.bitwarden-desktop
+          pkgs.nautilus
+          pkgs.loupe
+          pkgs.file-roller
           inputs.helium-flake.packages.${system}.helium-widevine
           pkgs.obsidian
           inputs.t3code-flake.packages.${system}.t3-code-nightly
