@@ -20,6 +20,7 @@
       enable = true;
       openFirewall = true;
       useRoutingFeatures = "client";
+      extraSetFlags = [ "--operator=soywater" ];
     };
 
     services.openssh = {
